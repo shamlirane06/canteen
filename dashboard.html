@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CanteenPro - Dashboard</title>
+
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2>CanteenPro</h2>
+
+  <div class="nav-links">
+    <a href="home.html"><i class="ph ph-house"></i></a>
+    <a href="menu.html"><i class="ph ph-book-open"></i></a>
+    <a href="cart.html"><i class="ph ph-shopping-cart"></i></a>
+    <a href="profile.html"><i class="ph ph-user"></i></a>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Today's Special 🍔</h1>
+    <p>Delicious Paneer Wrap with fresh veggies</p>
+    <button onclick="addToCart('Paneer Wrap',120)">Add to Cart ₹120</button>
+  </div>
+</section>
+
+<!-- MENU PREVIEW -->
+<section class="menu">
+  <h2>Popular Items</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Veg Burger</h3>
+      <p>₹60</p>
+      <button onclick="addToCart('Veg Burger',60)">Add</button>
+    </div>
+
+    <div class="card">
+      <h3>Cold Coffee</h3>
+      <p>₹80</p>
+      <button onclick="addToCart('Cold Coffee',80)">Add</button>
+    </div>
+
+    <div class="card">
+      <h3>Biryani</h3>
+      <p>₹150</p>
+      <button onclick="addToCart('Biryani',150)">Add</button>
+    </div>
+
+    <div class="card">
+      <h3>Paneer Wrap</h3>
+      <p>₹120</p>
+      <button onclick="addToCart('Paneer Wrap',120)">Add</button>
+    </div>
+
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

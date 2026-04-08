@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Food Management System</title>
+  <meta name="description" content="Modern, responsive web application for a college canteen's Smart Food Management System.">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons for modern minimalist icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Toast Notifications -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Loading Skeleton Screen (Overlay) -->
+    <div id="loading-overlay" class="hidden">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- ==================== LOGIN / SIGNUP ==================== -->
+    <section class="view active" id="view-login">
+      <div class="login-container glass-panel">
+        <div class="login-illustration">
+          <div class="illustration-content">
+            <h2>Welcome to CanteenPro</h2>
+            <p>Your favorite food, just a click away.</p>
+          </div>
+        </div>
+        <div class="login-form-section">
+          <div class="login-tabs">
+            <button class="tab-btn active" onclick="switchLoginTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchLoginTab('signup')">Sign Up</button>
+          </div>
+          
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="input-group">
+              <label for="login-email">Email</label>
+              <div class="input-wrapper">
+                <i class="ph ph-envelope"></i>
+                <input type="email" id="login-email" placeholder="student@college.edu" required>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="login-password">Password</label>
+              <div class="input-wrapper">
+                <i class="ph ph-lock-key"></i>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <label class="checkbox-container">
+                <input type="checkbox">
+                <span class="checkmark"></span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Login</button>
+            <button class="btn btn-outline btn-block mt-3" type="button" onclick="navigateTo('view-admin-main', 'subview-admin-dashboard')">Mock Admin Login</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== USER PANEL ==================== -->
+    <section class="view" id="view-user-main">
+      <nav class="user-navbar glass-nav">
+        <div class="nav-brand">
+          <i class="ph-fill ph-hamburger nav-logo-icon"></i>
+          <span>CanteenPro</span>
+        </div>
+        <div class="nav-search">
+          <i class="ph ph-magnifying-glass"></i>
+          <input type="text" placeholder="Search for food...">
+        </div>
+        <div class="nav-actions">
+          <button class="icon-btn" onclick="navigateToUser('subview-home')" title="Home">
+            <i class="ph ph-house"></i>
+          </button>
+          <button class="icon-btn" onclick="navigateToUser('subview-menu')" title="Menu">
+            <i class="ph ph-book-open"></i>
+          </button>
+          <button class="icon-btn cart-btn" onclick="navigateToUser('subview-cart')" title="Cart">
+            <i class="ph ph-shopping-cart"></i>
+            <span class="cart-badge">2</span>
+          </button>
+          <button class="icon-btn" onclick="navigateToUser('subview-tracking')" title="Orders">
+            <i class="ph ph-receipt"></i>
+          </button>
+          <button class="icon-btn" onclick="navigateToUser('subview-profile')" title="Profile">
+            <i class="ph ph-user"></i>
+          </button>
+        </div>
+      </nav>
+
+      <div class="user-body">
+        
+        <!-- --- HOME DASHBOARD --- -->
+        <div class="sub-view user-subview active" id="subview-home">
+          <!-- Hero Banner -->
+          <div class="hero-banner glass-panel">
+            <div class="hero-text">
+              <span class="badge badge-primary">Today's Special</span>
+              <h2>Spicy Paneer Tikka Wrap</h2>
+              <p>Freshly grilled paneer with veggies and mint mayo, wrapped in a soft tortilla.</p>
+              <div class="price-action">
+                <span class="hero-price">₹120</span>
+                <button class="btn btn-primary" onclick="showToast('Added to cart!', 'success')">
+                  <i class="ph ph-plus"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="hero-image placeholder-image generic-food"></div>
+          </div>
+
+          <!-- Categories -->
+          <h3 class="section-title">Categories</h3>
+          <div class="category-tabs">
+            <button class="cat-pill active">All</button>
+            <button class="cat-pill">Breakfast</button>
+            <button class="cat-pill">Lunch</button>
+            <button class="cat-pill">Snacks</button>
+            <button class="cat-pill">Beverages</button>
+          </div>
+
+          <!-- Featured Items Grid -->
+          <h3 class="section-title">Featured Menu</h3>
+          <div class="food-grid" id="home-food-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- --- MENU PAGE --- -->
+        <div class="sub-view user-subview" id="subview-menu">
+          <div class="menu-header">
+            <h2>Full Menu</h2>
+            <div class="menu-filters">
+              <label class="filter-toggle">
+                <input type="checkbox" id="veg-only-filter">
+                <span class="toggle-slider"></span>
+                Veg Only
+              </label>
+              <select class="styled-select">
+                <option value="all">All Categories</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+              </select>
+              <select class="styled-select">
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="food-grid" id="full-food-grid">
+             <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- --- CART PAGE --- -->
+        <div class="sub-view user-subview" id="subview-cart">
+          <h2>Your Cart</h2>
+          <div class="cart-layout">
+            <div class="cart-items" id="cart-items-container">
+              <!-- Populated via JS -->
+            </div>
+            <div class="cart-summary glass-panel">
+              <h3>Order Summary</h3>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹240</span>
+              </div>
+              <div class="summary-row">
+                <span>Taxes & Fees</span>
+                <span>₹12</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span>₹252</span>
+              </div>
+              <button class="btn btn-primary btn-block mt-4" onclick="navigateToUser('subview-checkout')">Proceed to Checkout</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- CHECKOUT & PAYMENT --- -->
+        <div class="sub-view user-subview" id="subview-checkout">
+          <h2>Checkout</h2>
+          <div class="checkout-layout">
+            <div class="payment-section glass-panel">
+              <h3>Select Payment Method</h3>
+              <div class="payment-options">
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="upi" checked>
+                  <div class="pay-card">
+                    <i class="ph ph-qr-code"></i>
+                    <span>UPI / QR Code</span>
+                  </div>
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="wallet">
+                  <div class="pay-card">
+                    <i class="ph ph-wallet"></i>
+                    <span>College Wallet</span>
+                    <small>Bal: ₹500</small>
+                  </div>
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="cash">
+                  <div class="pay-card">
+                    <i class="ph ph-money"></i>
+                    <span>Pay at Counter</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- QR Code Display (Conditional) -->
+              <div class="qr-container" id="qr-payment-box">
+                <div class="qr-placeholder placeholder-image generic-qr"></div>
+                <p>Scan to pay ₹252</p>
+              </div>
+
+            </div>
+            <div class="order-confirmation glass-panel">
+              <h3>Confirm Order</h3>
+              <p>Items: 2</p>
+              <p>Total: <strong>₹252</strong></p>
+              <button class="btn btn-primary btn-block mt-4" onclick="placeOrder()">Place Order</button>
+              <button class="btn btn-outline btn-block mt-2" onclick="navigateToUser('subview-cart')">Back to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- ORDER TRACKING --- -->
+        <div class="sub-view user-subview" id="subview-tracking">
+          <h2>Order Status</h2>
+          <div class="tracking-card glass-panel">
+            <div class="tracking-header">
+              <div>
+                <p class="text-sm">Order ID</p>
+                <h3>#ORD-8924</h3>
+              </div>
+              <div class="token-bubble">
+                <span>Token</span>
+                <strong>42</strong>
+              </div>
+            </div>
+            
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 50%;"></div>
+              </div>
+              <div class="progress-steps">
+                <div class="step completed">
+                  <div class="step-icon"><i class="ph ph-check"></i></div>
+                  <span>Placed</span>
+                </div>
+                <div class="step active">
+                  <div class="step-icon"><i class="ph ph-cooking-pot"></i></div>
+                  <span>Preparing</span>
+                </div>
+                <div class="step">
+                  <div class="step-icon"><i class="ph ph-bell-ringing"></i></div>
+                  <span>Ready</span>
+                </div>
+                <div class="step">
+                  <div class="step-icon"><i class="ph ph-check-circle"></i></div>
+                  <span>Completed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="estimated-time">
+              <i class="ph ph-clock"></i> Estimated time: <strong>10 mins</strong>
+            </div>
+
+            <div class="order-items-list">
+              <p class="text-sm">Items in your order:</p>
+              <ul>
+                <li>2x Veg Burger</li>
+                <li>1x Cold Coffee</li>
+              </ul>
+            </div>
+            
+            <button class="btn btn-outline btn-block mt-4" onclick="showToast('Cancel request sent', 'warning')">Request Cancellation</button>
+          </div>
+        </div>
+
+        <!-- --- PROFILE --- -->
+        <div class="sub-view user-subview" id="subview-profile">
+          <div class="profile-layout">
+            <div class="profile-card glass-panel">
+              <div class="avatar-placeholder">
+                <i class="ph ph-user"></i>
+              </div>
+              <h2>Rahul Sharma</h2>
+              <p>Computer Science • 3rd Year</p>
+              <div class="wallet-balance mt-3">
+                <span>Wallet Balance</span>
+                <strong>₹500.00</strong>
+                <button class="btn btn-outline btn-sm">Add Money</button>
+              </div>
+              <button class="btn btn-outline btn-block mt-5" onclick="logout()">
+                <i class="ph ph-sign-out"></i> Logout
+              </button>
+            </div>
+            <div class="history-card glass-panel flex-1">
+              <h3>Order History</h3>
+              <div class="history-list">
+                <!-- Populate via JS -->
+                <div class="history-item">
+                  <div class="hist-info">
+                    <strong>#ORD-8901</strong>
+                    <span class="text-sm">Yesterday, 1:30 PM</span>
+                  </div>
+                  <div class="hist-details">
+                    <span>₹180</span>
+                    <span class="badge badge-success">Completed</span>
+                  </div>
+                </div>
+                <div class="history-item">
+                  <div class="hist-info">
+                    <strong>#ORD-8850</strong>
+                    <span class="text-sm">Monday, 11:15 AM</span>
+                  </div>
+                  <div class="hist-details">
+                    <span>₹60</span>
+                    <span class="badge badge-success">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section class="view" id="view-admin-main">
+      <div class="admin-layout">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar glass-panel">
+          <div class="admin-brand">
+            <i class="ph-fill ph-hamburger"></i>
+            <span>AdminPro</span>
+          </div>
+          <nav class="admin-nav">
+            <button class="admin-nav-link active" onclick="navigateToAdmin('subview-admin-dashboard')">
+              <i class="ph ph-squares-four"></i> Dashboard
+            </button>
+            <button class="admin-nav-link" onclick="navigateToAdmin('subview-admin-orders')">
+              <i class="ph ph-receipt"></i> Orders <span class="badge badge-red ml-auto">5</span>
+            </button>
+            <button class="admin-nav-link" onclick="navigateToAdmin('subview-admin-menu')">
+              <i class="ph ph-book-open"></i> Manage Menu
+            </button>
+            <button class="admin-nav-link" onclick="navigateToAdmin('subview-admin-users')">
+              <i class="ph ph-users"></i> Users
+            </button>
+            <button class="admin-nav-link" onclick="navigateToAdmin('subview-admin-reports')">
+              <i class="ph ph-chart-bar"></i> Reports
+            </button>
+          </nav>
+          <div class="admin-logout">
+            <button class="btn btn-outline btn-block" onclick="logout()">
+              <i class="ph ph-sign-out"></i> Exit Admin
+            </button>
+          </div>
+        </aside>
+
+        <!-- Admin Content -->
+        <div class="admin-content-area">
+          <header class="admin-header glass-nav">
+            <h2 id="admin-page-title">Dashboard</h2>
+            <div class="admin-header-actions">
+              <div class="notification-icon">
+                <i class="ph ph-bell"></i>
+                <span class="ping"></span>
+              </div>
+              <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <span>Admin User</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="admin-body">
+            
+            <!-- --- DASHBOARD OVERVIEW --- -->
+            <div class="sub-view admin-subview active" id="subview-admin-dashboard">
+              <div class="stats-grid">
+                <div class="stat-card glass-panel">
+                  <div class="stat-icon"><i class="ph ph-receipt"></i></div>
+                  <div class="stat-details">
+                    <p>Total Orders Today</p>
+                    <h3>142</h3>
+                  </div>
+                </div>
+                <div class="stat-card glass-panel">
+                  <div class="stat-icon income"><i class="ph ph-currency-inr"></i></div>
+                  <div class="stat-details">
+                    <p>Revenue Today</p>
+                    <h3>₹18,450</h3>
+                  </div>
+                </div>
+                <div class="stat-card glass-panel">
+                  <div class="stat-icon pending"><i class="ph ph-clock"></i></div>
+                  <div class="stat-details">
+                    <p>Pending Orders</p>
+                    <h3>12</h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fake Graphs generated via CSS to minimize dependencies -->
+              <div class="charts-container mt-4">
+                <div class="chart-card glass-panel">
+                  <h3>Today's Analytics</h3>
+                  <div class="css-bar-chart">
+                    <div class="bar-col"><div class="bar" style="height: 40%"></div><span>9 AM</span></div>
+                    <div class="bar-col"><div class="bar" style="height: 70%"></div><span>11 AM</span></div>
+                    <div class="bar-col"><div class="bar" style="height: 100%"></div><span>1 PM</span></div>
+                    <div class="bar-col"><div class="bar" style="height: 60%"></div><span>3 PM</span></div>
+                    <div class="bar-col"><div class="bar" style="height: 30%"></div><span>5 PM</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- --- ORDER MANAGEMENT --- -->
+            <div class="sub-view admin-subview" id="subview-admin-orders">
+              <div class="card panel-card glass-panel">
+                <div class="card-header">
+                  <h3>Active Orders</h3>
+                  <div class="table-actions">
+                     <button class="btn btn-outline btn-sm"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Order ID</th>
+                        <th>Token</th>
+                        <th>User</th>
+                        <th>Items</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>#8925</td>
+                        <td><strong class="token-text">43</strong></td>
+                        <td>John Doe</td>
+                        <td>1x Pizza, 2x Coke</td>
+                        <td>₹250</td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td>
+                          <div class="action-buttons">
+                            <button class="icon-btn success" title="Accept" onclick="showToast('Order Accepted', 'success')"><i class="ph ph-check"></i></button>
+                            <button class="icon-btn danger" title="Reject" onclick="showToast('Order Rejected', 'error')"><i class="ph ph-x"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>#8924</td>
+                        <td><strong class="token-text">42</strong></td>
+                        <td>Rahul S.</td>
+                        <td>2x Burger, 1x Coffee</td>
+                        <td>₹252</td>
+                        <td><span class="badge badge-primary">Preparing</span></td>
+                        <td>
+                          <div class="action-buttons">
+                            <button class="icon-btn primary" title="Mark Ready" onclick="showToast('Marked as Ready', 'success')"><i class="ph ph-bell-ringing"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- --- MANAGE MENU --- -->
+            <div class="sub-view admin-subview" id="subview-admin-menu">
+              <div class="actions-row mb-3">
+                <button class="btn btn-primary" onclick="showToast('Open Add Modal', 'info')"><i class="ph ph-plus"></i> Add New Item</button>
+              </div>
+              <div class="card panel-card glass-panel">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><div class="table-img placeholder-image generic-food"></div></td>
+                        <td>Spicy Paneer Wrap</td>
+                        <td>Snacks <span class="veg-badge veg"></span></td>
+                        <td>₹120</td>
+                        <td>
+                          <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                          </label>
+                        </td>
+                        <td>
+                          <button class="icon-btn"><i class="ph ph-pencil-simple"></i></button>
+                          <button class="icon-btn danger"><i class="ph ph-trash"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><div class="table-img placeholder-image generic-food"></div></td>
+                        <td>Chicken Biryani</td>
+                        <td>Lunch <span class="veg-badge non-veg"></span></td>
+                        <td>₹180</td>
+                        <td>
+                          <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                          </label>
+                        </td>
+                        <td>
+                          <button class="icon-btn"><i class="ph ph-pencil-simple"></i></button>
+                          <button class="icon-btn danger"><i class="ph ph-trash"></i></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- --- USER MANAGEMENT --- -->
+            <div class="sub-view admin-subview" id="subview-admin-users">
+              <div class="card panel-card glass-panel">
+                 <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Total Orders</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Rahul Sharma</td>
+                        <td>rahul@college.edu</td>
+                        <td>24</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>
+                          <button class="btn btn-outline btn-sm danger">Block User</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                 </div>
+              </div>
+            </div>
+
+            <!-- --- REPORTS --- -->
+            <div class="sub-view admin-subview" id="subview-admin-reports">
+              <div class="stats-grid">
+                <div class="chart-card glass-panel" style="grid-column: span 2;">
+                  <h3>Top Selling Items</h3>
+                  <div class="popular-list">
+                    <div class="pop-item">
+                      <span>1. Cold Coffee</span>
+                      <strong>240 sold</strong>
+                    </div>
+                    <div class="pop-item">
+                      <span>2. Paneer Puff</span>
+                      <strong>184 sold</strong>
+                    </div>
+                    <div class="pop-item">
+                      <span>3. Chicken Biryani</span>
+                      <strong>122 sold</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-card glass-panel">
+                  <h3>Monthly Sales</h3>
+                  <h2>₹4.2L</h2>
+                  <p class="text-sm text-success">+12% from last month</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

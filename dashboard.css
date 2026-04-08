@@ -1,0 +1,75 @@
+body {
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #ff7a18;
+  color: white;
+}
+
+.nav-links a {
+  margin: 0 10px;
+  color: white;
+  font-size: 20px;
+}
+
+.logout-btn {
+  background: white;
+  color: #ff7a18;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(to right, #ff7a18, #ffb347);
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+
+.hero button {
+  background: white;
+  color: #ff7a18;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+/* MENU */
+.menu {
+  padding: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.card button {
+  background: #ff7a18;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CanteenPro - Login</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+<!-- Toast -->
+<div id="toast-container"></div>
+
+<!-- Loader -->
+<div id="loading-overlay" class="hidden">
+  <div class="spinner"></div>
+</div>
+
+<!-- LOGIN PAGE -->
+<section class="view active">
+  <div class="login-container glass-panel">
+
+    <!-- Left Side -->
+    <div class="login-illustration">
+      <div class="illustration-content">
+        <h2>Welcome to CanteenPro</h2>
+        <p>Your favorite food, just a click away.</p>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="login-form-section">
+      
+      <div class="login-tabs">
+        <button class="tab-btn active">Login</button>
+        <button class="tab-btn">Sign Up</button>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-wrapper">
+            <i class="ph ph-envelope"></i>
+            <input type="email" id="email" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="ph ph-lock-key"></i>
+            <input type="password" id="password" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <label class="checkbox-container">
+            <input type="checkbox">
+            Remember me
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">
+          Login
+        </button>
+
+        <button class="btn btn-outline btn-block mt-3" type="button" onclick="adminLogin()">
+          Admin Login
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<script src="app.js">
+    function handleLogin(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+
+  // Simple redirect logic
+  if (email === "admin@gmail.com") {
+    window.location.href = "admin/dashboard.html";
+  } else {
+    window.location.href = "home.html";
+  }
+}
+
+function adminLogin() {
+  window.location.href = "admin/dashboard.html";
+}
+</script>
+</body>
+</html>
